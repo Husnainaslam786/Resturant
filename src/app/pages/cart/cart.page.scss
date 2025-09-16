@@ -1,171 +1,267 @@
-/* Center the ion-title inside Cart Page header */
-// Cart Header (same as menu header)
- ion-toolbar {
-  --background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+// Cart SCSS - Dark Theme to match Gas Station POS design
+
+ion-toolbar {
+  --background: #1a1a1a;
+  --color: #ffffff;
 
   ion-title {
     font-weight: 700;
     font-size: 1.4rem;
     text-align: center;
-    color: #fff;
+    color: #ffffff;
+  }
+
+  ion-menu-button {
+    --color: #ffffff;
   }
 }
 
 ion-content {
-  --background: #f8f9fa;
+  --background: #0f0f0f;
+  --color: #ffffff;
 }
 
-.cart-card {
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-  background: white;
-  padding: 12px;
-  margin-bottom: 16px;
+.cart-page {
+  .cart-card {
+    background: #1e1e1e;
+    border-radius: 16px;
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    margin-bottom: 16px;
+    transition: all 0.3s ease;
 
-  ion-item {
-    --inner-padding-end: 8px;
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8);
+    }
 
-    .thumb {
-      width: 72px;
-      height: 72px;
-      border-radius: 10px;
-      overflow: hidden;
-      margin-right: 12px;
+    ion-item {
+      --background: transparent;
+      --color: #ffffff;
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --padding-top: 16px;
+      --padding-bottom: 8px;
 
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+      .thumb {
+        width: 80px;
+        height: 80px;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-right: 16px;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
       }
+
+      .item-info {
+        .item-name {
+          color: #ffffff;
+          font-size: 1.2rem;
+          font-weight: 600;
+          margin-bottom: 4px;
+        }
+
+        .item-price {
+          color: #4ECDC4;
+          font-size: 1rem;
+          font-weight: 500;
+          margin-bottom: 4px;
+        }
+
+        .item-subtotal {
+          color: #FFB347;
+          font-size: 0.9rem;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px 16px 16px;
+      border-top: 1px solid #2a2a2a;
+
+      .qty-btn {
+        --background: #2a2a2a;
+        --background-hover: #3a3a3a;
+        --color: #4ECDC4;
+        --border-radius: 8px;
+        width: 36px;
+        height: 36px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin: 0 8px;
+
+        &:disabled {
+          --background: #1a1a1a;
+          --color: #555;
+          opacity: 0.5;
+        }
+      }
+
+      .qty {
+        color: #ffffff;
+        font-size: 1.1rem;
+        font-weight: 600;
+        min-width: 30px;
+        text-align: center;
+        background: #2a2a2a;
+        padding: 8px 12px;
+        border-radius: 8px;
+        margin: 0 8px;
+      }
+
+      .remove-btn {
+        --background: #FF6B6B;
+        --background-hover: #E55757;
+        --color: #ffffff;
+        --border-radius: 8px;
+        width: 36px;
+        height: 36px;
+        margin-left: auto;
+
+        ion-icon {
+          font-size: 1.1rem;
+        }
+      }
+    }
+  }
+}
+
+// Empty cart message styling
+div[style*="text-align:center"] {
+  color: #888;
+  font-size: 1.2rem;
+  background: #1e1e1e;
+  border-radius: 12px;
+  border: 1px solid #2a2a2a;
+  margin: 20px;
+}
+
+// Footer styling
+ion-footer {
+  ion-toolbar {
+    --background: #1a1a1a;
+    --color: #ffffff;
+    border-top: 2px solid #4ECDC4;
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      font-weight: 600;
+
+      .total-label {
+        color: #ffffff;
+        font-size: 1.3rem;
+      }
+
+      .total-value {
+        color: #FFB347;
+        font-size: 1.4rem;
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .cart-card {
+    .thumb {
+      width: 70px !important;
+      height: 70px !important;
     }
 
     .item-info {
       .item-name {
-        font-size: 1.1rem;
-        font-weight: 700;
-        color: #2c3e50;
+        font-size: 1.1rem !important;
       }
 
       .item-price {
-        font-size: 1rem;
-        font-weight: 700;
-        color: #ff5722; /* 🔥 matches Menu Page */
+        font-size: 0.95rem !important;
+      }
+
+      .item-subtotal {
+        font-size: 0.85rem !important;
       }
     }
-  }
 
-  .controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 12px;
-
-    .qty-btn {
-      --background: #4caf50;
-      --background-activated: #388e3c;
-      --background-hover: #43a047;
-      --border-radius: 50%;
-      --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-      --padding-start: 0;
-      --padding-end: 0;
-      --padding-top: 6px;
-      --padding-bottom: 6px;
-      --color: #fff;
-      width: 36px;
-      height: 36px;
-      font-weight: 700;
-      font-size: 1.2rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transition: all 0.2s ease;
-    }
-
-    .qty-btn:hover {
-      transform: scale(1.1);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-    }
-
-    .qty {
-      min-width: 36px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 1rem;
-      color: #333;
-    }
-
-    .remove-btn {
-      --color: #fff;
-      --background: #f44336;
-      --background-hover: #d32f2f;
-      --border-radius: 50%;
-      width: 36px;
-      height: 36px;
-      font-size: 1.2rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 0;
-      transition: all 0.2s ease;
-    }
-
-    .remove-btn:hover {
-      transform: scale(1.1);
-      background: #d32f2f;
-    }
-  }
-}
-
-/* Footer */
-ion-footer ion-toolbar {
-  --background: #fff;
-  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
-
-  .total-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 16px;
-
-    .total-label {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #555;
-    }
-
-    .total-value {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #4caf50;
-    }
-  }
-}
-
-/* Responsive tweaks */
-@media (max-width: 768px) {
-  .cart-card {
-    .thumb {
-      width: 60px;
-      height: 60px;
-    }
-    .item-info .item-name {
-      font-size: 1rem;
-    }
-    .item-info .item-price {
-      font-size: 0.9rem;
-    }
     .controls {
-      gap: 6px;
+      .qty-btn {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 1rem !important;
+        margin: 0 4px !important;
+      }
+
+      .qty {
+        font-size: 1rem !important;
+        padding: 6px 8px !important;
+        margin: 0 4px !important;
+      }
+
+      .remove-btn {
+        width: 32px !important;
+        height: 32px !important;
+      }
     }
   }
 }
 
 @media (max-width: 480px) {
+  ion-content {
+    --padding-start: 8px;
+    --padding-end: 8px;
+  }
+
   .cart-card {
-    padding: 10px;
+    margin-bottom: 12px;
+
+    ion-item {
+      --padding-start: 12px;
+      --padding-end: 12px;
+    }
+
     .controls {
-      flex-wrap: wrap;
-      gap: 6px;
+      padding: 8px 12px 12px 12px;
+
+      .qty-btn {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 0.9rem !important;
+      }
+
+      .qty {
+        font-size: 0.9rem !important;
+        padding: 4px 6px !important;
+      }
+
+      .remove-btn {
+        width: 28px !important;
+        height: 28px !important;
+      }
+    }
+  }
+
+  ion-footer {
+    .total-row {
+      padding: 10px 16px !important;
+
+      .total-label {
+        font-size: 1.2rem !important;
+      }
+
+      .total-value {
+        font-size: 1.3rem !important;
+      }
     }
   }
 }

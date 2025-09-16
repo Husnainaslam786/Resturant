@@ -1,7 +1,9 @@
-/* Toolbar styling */
+/* App SCSS - Ion Menu Dark Theme to match Gas Station POS design */
+
+/* Toolbar styling - Dark Theme */
 ion-toolbar {
-  --background: #2c3e50; /* dark navy */
-  --color: #fff;
+  --background: #1a1a1a; /* matches the dark theme */
+  --color: #ffffff;
   font-weight: 700;
 }
 
@@ -11,42 +13,80 @@ ion-split-pane {
   --side-min-width: 240px;
 }
 
-/* Menu styling */
+/* Menu styling - Dark Theme */
 ion-menu {
   --width: 240px;
   cursor: pointer;
+  --background: #1a1a1a; /* Dark background like gas station */
 }
 
-/* Menu item styling */
+/* Menu header styling - Dark */
+ion-menu ion-header ion-toolbar {
+  --background: #1a1a1a;
+  --color: #ffffff;
+  border-bottom: 2px solid #4ECDC4; /* Teal accent */
+}
+
+/* Menu content styling - Dark */
+ion-menu ion-content {
+  --background: #0f0f0f; /* Darker background */
+  --color: #ffffff;
+  --padding-top: 8px;
+}
+
+/* Menu item styling - Dark Theme */
 ion-menu ion-item {
-  --color: #2c3e50;
+  --color: #ffffff;
+  --background: transparent;
   font-weight: 600;
   margin: 4px 8px;
-  border-radius: 8px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+
+  &:hover {
+    --background: rgba(78, 205, 196, 0.1); /* Teal hover */
+    border: 1px solid rgba(78, 205, 196, 0.3);
+    transform: translateX(4px);
+  }
 }
 
-/* Active menu item */
+/* Active menu item - Vibrant styling */
 ion-menu ion-item.selected {
-  --color: #007bff;
-  --background: #e3f2fd;
+  --color: #ffffff;
+  --background: linear-gradient(135deg, #4ECDC4 0%, #44B5B5 100%); /* Teal gradient */
   font-weight: 700;
+  border: 1px solid #4ECDC4;
+  box-shadow: 0 4px 12px rgba(78, 205, 196, 0.4);
 }
 
-/* Menu item hover effect */
-ion-menu ion-item:hover {
-  --background: #f5f5f5;
+/* Menu item icons - Colorful */
+ion-menu ion-item ion-icon {
+  color: #4ECDC4; /* Teal icons */
+  margin-right: 16px;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
 }
 
-/* Menu header styling */
-ion-menu ion-header ion-toolbar {
-  --background: #2c3e50;
-  --color: #fff;
+ion-menu ion-item.selected ion-icon {
+  color: #ffffff; /* White icons for selected */
 }
 
-/* Menu content styling */
-ion-menu ion-content {
-  --background: #f8f9fa;
-  --padding-top: 8px;
+ion-menu ion-item:hover ion-icon {
+  color: #44B5B5; /* Darker teal on hover */
+}
+
+/* Menu list styling */
+ion-menu ion-list {
+  background: transparent;
+  padding: 12px 0;
+}
+
+/* Menu title/header text styling */
+ion-menu ion-header ion-title {
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
 }
 
 /* Hide hamburger menu button on large screens (when split pane is active) */
@@ -56,25 +96,51 @@ ion-menu ion-content {
   }
 }
 
-/* Show hamburger menu button on small screens */
+/* Show hamburger menu button on small screens - Dark Theme */
 @media (max-width: 991px) {
   ion-menu-button {
-    --color: #fff;
+    --color: #ffffff;
     font-size: 1.6rem;
     display: block !important;
+    
+    &:hover {
+      --color: #4ECDC4;
+    }
   }
 }
 
-/* Ensure menu items are visible */
-ion-menu ion-list {
-  background: transparent;
+/* Menu backdrop for mobile */
+ion-backdrop {
+  --background: rgba(0, 0, 0, 0.6);
 }
 
+/* Add some spacing and styling for menu labels/dividers if any */
+ion-menu ion-label {
+  color: #888;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 12px 16px 8px 16px;
+}
+
+/* Custom menu item with notification badge styling */
+ion-menu ion-item .notification-badge {
+  background: #FF6B6B; /* Coral color from design */
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-left: auto;
+}
+
+/* Smooth transitions */
+ion-menu ion-item,
 ion-menu ion-item ion-icon {
-  color: #2c3e50;
-  margin-right: 16px;
+  transition: all 0.3s ease;
 }
 
-ion-menu ion-item.selected ion-icon {
-  color: #007bff;
+/* Menu border styling */
+ion-menu {
+  border-right: 1px solid #2a2a2a;
 }

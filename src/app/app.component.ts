@@ -4,10 +4,11 @@ import { map } from 'rxjs/operators';
 import { CartService } from './shared/services/cart';
 import { UtilityService } from './shared/services/utility.service';
 
+
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [MenuController, IonApp, IonSplitPane, IonMenu, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonMenuToggle, IonItem, IonIcon, IonLabel, IonBadge, IonRouterOutlet],
+  imports: [IonApp, IonSplitPane, IonMenu, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonMenuToggle, IonItem, IonIcon, IonLabel, IonBadge, IonRouterOutlet],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
