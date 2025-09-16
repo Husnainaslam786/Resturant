@@ -54,7 +54,7 @@ export class CartPage {
   private async showToast(message: string) {
     const toast = await this.toastCtrl.create({
       message,
-      duration: 1500,
+      duration: 500,
       color: 'success',
       position: 'top',
       icon: 'checkmark-circle-outline'

@@ -1,4 +1,4 @@
-<!-- cart-page.html -->
+
 <ion-header>
   <ion-toolbar color="dark">
     <ion-buttons slot="start">
@@ -60,9 +60,8 @@
     </ion-row>
   </ion-grid>
 
-  <!-- Empty cart message -->
   @if ((cartItems$ | async)?.length === 0) {
-    <div style="text-align:center; padding:40px;">Your cart is empty.</div>
+    <div class="empty-cart" style="text-align:center; padding:40px;">Your cart is empty.</div>
   }
 </ion-content>
 

@@ -13,15 +13,15 @@
           <ion-menu-toggle auto-hide="false">
             <ion-item (click)="goTo('menu')" [class.selected]="utilSer.currentPage === 'menu'">
               <ion-icon slot="start" name="restaurant-outline"></ion-icon>
-              <ion-label>Menu Page</ion-label>
+              <ion-label style="color: white;">Menu Page</ion-label>
             </ion-item>
           </ion-menu-toggle>
 
           <!-- Cart Page with Badge -->
           <ion-menu-toggle auto-hide="false">
-            <ion-item (click)="goTo('cart')">
+            <ion-item (click)="goTo('cart')" [class.selected]="utilSer.currentPage === 'cart'">
               <ion-icon slot="start" name="cart-outline" #cartIcon></ion-icon>
-              <ion-label>Cart Page</ion-label>
+              <ion-label style="color: white;">Cart Page</ion-label>
               @if(totalQuantity > 0){
               <ion-badge color="danger">
                 {{ totalQuantity }}
